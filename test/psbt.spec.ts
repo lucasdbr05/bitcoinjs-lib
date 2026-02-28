@@ -135,6 +135,18 @@ describe(`Psbt`, () => {
       });
     });
 
+    it('Invalid: prevents PSBT truncation from rogue varuint (0xff)', () => {
+      const payload = Buffer.from(
+        '70736274ff01003c02000000010000004f505f314e4547415445223d224f0000000000000000' +
+          '0000000000000000000000000000000001000000000000000000ff00000000ffffff0150c300' +
+          '3c0200000000e4000000000005000000020000',
+        'hex',
+      );
+      assert.throws(() => {
+        Psbt.fromBuffer(payload);
+      });
+    });
+
     fixtures.bip174.failSignChecks.forEach(f => {
       const keyPair = ECPair.makeRandom({ rng });
       it(`Fails Signer checks: ${f.description}`, () => {

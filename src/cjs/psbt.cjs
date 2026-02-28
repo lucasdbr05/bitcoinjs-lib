@@ -131,6 +131,9 @@ class Psbt {
     const psbtBase = bip174_1.Psbt.fromBuffer(buffer, transactionFromBuffer);
     const psbt = new Psbt(opts, psbtBase);
     checkTxForDupeIns(psbt.__CACHE.__TX, psbt.__CACHE);
+    if (buffer.length !== psbtBase.toBuffer().length) {
+      throw new Error('Format Error: Invalid PSBT format');
+    }
     return psbt;
   }
   __CACHE;
