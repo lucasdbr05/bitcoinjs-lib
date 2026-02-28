@@ -80,9 +80,16 @@ describe('Transaction', () => {
 
     it('.version should be interpreted as an uint32le', () => {
       const txHex = 'ffffffff0000ffffffff';
-      const tx = Transaction.fromHex(txHex);
+      const tx = Transaction.fromBuffer(tools.fromHex(txHex), true);
       assert.strictEqual(0xffffffff, tx.version);
       assert.strictEqual(0xffffffff, tx.locktime);
+    });
+
+    it('rejects 0-input / 0-output transactions (bad-txns-vin-empty)', () => {
+      const txHex = '5c78ff000000021f0000';
+      assert.throws(() => {
+        Transaction.fromHex(txHex);
+      });
     });
   });
 

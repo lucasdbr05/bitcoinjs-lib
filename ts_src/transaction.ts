@@ -126,6 +126,14 @@ export class Transaction {
     tx.locktime = bufferReader.readUInt32();
 
     if (_NO_STRICT) return tx;
+
+    if (tx.ins.length === 0) {
+      throw new Error('Transaction has no inputs');
+    }
+    if (tx.outs.length === 0) {
+      throw new Error('Transaction has no outputs');
+    }
+
     if (bufferReader.offset !== buffer.length)
       throw new Error('Transaction has unexpected data');
 
